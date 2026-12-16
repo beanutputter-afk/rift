@@ -5,7 +5,7 @@ on: { push: { tags: ["v*"] }, workflow_dispatch: {} }
 permissions: { contents: write }
 jobs:
   build:
-    strategy: { fail-fast: false, matrix: { include: [{ os: macos-latest, args: --mac }, { os: windows-latest, args: --win }] } }
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { include: [{ os: macos-latest, args: --mac }, { os: windows-latest, args: --win }] } }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
