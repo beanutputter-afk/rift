@@ -12,7 +12,7 @@ Rift isn't endorsed by Riot Games and doesn't reflect the views or opinions of R
 The site is published by GitHub Actions every time `main` changes. If the GitHub name or repo name changes, update `config.json` and `package.json`, then run `python3 build/build_web.py`.
 
 ## Make the desktop apps
-Push a version tag (`git tag v1.0.0 && git push --tags`). GitHub builds the Mac and Windows apps and saves them as a draft under Releases. Nothing is public until you press Publish.
+On GitHub, open Actions > Apps and press Run workflow (or push a version tag). GitHub builds the Mac and Windows apps and saves them as a draft under Releases. Nothing is public until you press Publish.
 
 Without an Apple certificate the Mac app still builds, but macOS warns people before opening it. To fix that, join the Apple Developer Program, make a Developer ID Application certificate, and add these repo secrets: `CSC_LINK` (the .p12 file as base64), `CSC_KEY_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, `APPLE_TEAM_ID`. The same workflow then signs the app and sends it to Apple to be checked.
 

@@ -1,4 +1,4 @@
-# Builds the Mac and Windows apps when you push a version tag (v1.0.0). The download lands on the repo's Releases page as a draft, so nothing goes public until you press Publish.
+# Builds the Mac and Windows apps when you press Run workflow (Actions > Apps) or push a version tag (v1.0.0). The download lands on the repo's Releases page as a draft, so nothing goes public until you press Publish.
 # Signing and Apple's check (notarization) happen only when these repo secrets exist: CSC_LINK, CSC_KEY_PASSWORD, APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID.
 name: Apps
 on: { push: { tags: ["v*"] }, workflow_dispatch: {} }
@@ -18,6 +18,6 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}", CERT: "${{ secrets.CSC_LINK }}", CERT_PW: "${{ secrets.CSC_KEY_PASSWORD }}", A_ID: "${{ secrets.APPLE_ID }}", A_PW: "${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}", A_TEAM: "${{ secrets.APPLE_TEAM_ID }}" }
         run: |
           if [ "$RUNNER_OS" = macOS ] && [ -n "$CERT" ]; then export CSC_LINK="$CERT" CSC_KEY_PASSWORD="$CERT_PW" APPLE_ID="$A_ID" APPLE_APP_SPECIFIC_PASSWORD="$A_PW" APPLE_TEAM_ID="$A_TEAM"; else export CSC_IDENTITY_AUTO_DISCOVERY=false; echo "::warning::No Apple certificate yet, so this build is for testing only"; fi
-          npx electron-builder ${{ matrix.args }} --publish ${{ startsWith(github.ref, 'refs/tags/v') && 'always' || 'never' }}
+          npx electron-builder ${{ matrix.args }} --publish always
       - uses: actions/upload-artifact@v4
         with: { name: "Rift ${{ matrix.os }}", path: "dist/*.{dmg,zip,exe}" }
