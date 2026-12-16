@@ -4,12 +4,12 @@ An unofficial League of Legends companion: builds, runes, matchups and a plan fo
 
 Rift isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
 
-## Put it online (about 5 minutes)
-1. Make a new repo on GitHub called `rift` (lowercase). It has to be public for free GitHub Pages. Push this folder to it.
-2. Open Settings > Pages and set Source to **GitHub Actions**. The website workflow then publishes `web/` every time `main` changes.
-3. The site is the address in `config.json`. If your GitHub name or repo name is different, change `site`, `repo` and `appId` there, and `appId` and `publish` in `package.json`, then run `python3 build/build_web.py`.
+## Get it
+**Website and phone:** https://beanutputter-afk.github.io/rift/
 
 **On an iPhone:** open the site in Safari, tap Share, then Add to Home Screen. **On Android:** open it in Chrome and tap Install.
+
+The site is published by GitHub Actions every time `main` changes. If the GitHub name or repo name changes, update `config.json` and `package.json`, then run `python3 build/build_web.py`.
 
 ## Make the desktop apps
 Push a version tag (`git tag v1.0.0 && git push --tags`). GitHub builds the Mac and Windows apps and saves them as a draft under Releases. Nothing is public until you press Publish.
