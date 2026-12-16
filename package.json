@@ -80,6 +80,7 @@
       "target": [
         "dir"
       ]
-    }
+    },
+    "artifactName": "Rift-${version}-${os}.${ext}"
   }
 }
